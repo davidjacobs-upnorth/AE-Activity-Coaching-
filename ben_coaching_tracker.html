@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>June Coaching Tracker — Ben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1014;
+    --panel:#171a20;
+    --panel-2:#1d2129;
+    --line:#2a2f39;
+    --line-soft:#23272f;
+    --ink:#eef1f5;
+    --ink-dim:#9aa3b0;
+    --ink-faint:#69707c;
+    --accent:#e8b14a;
+    --accent-2:#f0c674;
+    --red:#e5484d;
+    --amber:#f0a92a;
+    --lime:#86b93a;
+    --green:#36a85f;
+    --red-bg:rgba(229,72,77,.16);
+    --amber-bg:rgba(240,169,42,.15);
+    --lime-bg:rgba(134,185,58,.15);
+    --green-bg:rgba(54,168,95,.16);
+    --supply:#5b9bd5;
+    --supply-bg:rgba(91,155,213,.13);
+    --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 480px at 88% -8%, rgba(232,177,74,.10), transparent 60%),
+      radial-gradient(900px 500px at -5% 8%, rgba(91,155,213,.07), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Hanken Grotesk',-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding:30px 26px 70px;
+  }
+  .wrap{max-width:1240px;margin:0 auto;}
+
+  /* Header */
+  header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:6px;}
+  .title-block h1{
+    font-family:'Archivo',sans-serif;font-weight:900;font-size:42px;line-height:.95;
+    letter-spacing:-.02em;margin:0;text-transform:uppercase;
+  }
+  .title-block h1 span{color:var(--accent);}
+  .title-block .sub{color:var(--ink-dim);font-size:14px;margin-top:9px;letter-spacing:.01em;}
+  .title-block .sub b{color:var(--ink);font-weight:600;}
+  .controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
+  .btn{
+    font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:12.5px;
+    background:var(--panel-2);color:var(--ink);border:1px solid var(--line);
+    padding:9px 14px;border-radius:9px;cursor:pointer;letter-spacing:.02em;
+    transition:.15s;display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent-2);}
+  .btn.danger:hover{border-color:var(--red);color:var(--red);}
+  .save-pill{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-faint);
+    display:inline-flex;align-items:center;gap:7px;padding:0 4px;}
+  .save-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-faint);transition:.2s;}
+  .save-pill.saved .dot{background:var(--green);}
+  .save-pill.saving .dot{background:var(--amber);}
+  .save-pill.local .dot{background:var(--supply);}
+
+  /* assumptions disclosure */
+  details.note{
+    margin:18px 0 6px;background:var(--panel);border:1px solid var(--line-soft);
+    border-radius:11px;overflow:hidden;
+  }
+  details.note summary{
+    cursor:pointer;list-style:none;padding:13px 18px;font-weight:600;font-size:13px;
+    color:var(--accent-2);display:flex;align-items:center;gap:9px;
+  }
+  details.note summary::-webkit-details-marker{display:none;}
+  details.note summary::before{content:'!';font-family:'Space Mono',monospace;font-weight:700;
+    width:18px;height:18px;border-radius:50%;background:rgba(232,177,74,.15);color:var(--accent);
+    display:grid;place-items:center;font-size:12px;}
+  details.note .body{padding:2px 18px 16px 45px;color:var(--ink-dim);font-size:13px;line-height:1.55;}
+  details.note .body b{color:var(--ink);font-weight:600;}
+  details.note .body code{font-family:'Space Mono',monospace;background:var(--panel-2);padding:1px 6px;border-radius:5px;font-size:12px;color:var(--accent-2);}
+  details.note .body ul{margin:8px 0 0;padding-left:18px;}
+  details.note .body li{margin:4px 0;}
+
+  /* tabs */
+  .tabs{display:flex;gap:6px;margin:22px 0 0;flex-wrap:wrap;}
+  .tab{
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;letter-spacing:.01em;
+    padding:11px 22px;border-radius:11px 11px 0 0;cursor:pointer;border:1px solid transparent;
+    border-bottom:none;color:var(--ink-dim);background:transparent;transition:.15s;position:relative;top:1px;
+  }
+  .tab:hover{color:var(--ink);}
+  .tab.active{background:var(--panel);color:var(--ink);border-color:var(--line);}
+  .tab.team{margin-left:auto;color:var(--supply);}
+  .tab.team.active{color:var(--supply);}
+
+  /* panel */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:0 11px 11px 11px;
+    box-shadow:var(--shadow);overflow:hidden;}
+  .panel-head{padding:18px 22px 4px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  .panel-head .who{font-family:'Archivo',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em;}
+  .panel-head .who small{font-weight:600;font-size:13px;color:var(--ink-faint);margin-left:10px;letter-spacing:.02em;text-transform:uppercase;}
+  .scorecard{display:inline-flex;align-items:center;gap:11px;font-size:13px;color:var(--ink-dim);}
+  .scorecard .score{font-family:'Space Mono',monospace;font-weight:700;font-size:15px;color:var(--ink);}
+  .scorecard .bar{width:120px;height:7px;border-radius:4px;background:var(--panel-2);overflow:hidden;border:1px solid var(--line);}
+  .scorecard .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .4s ease;}
+
+  .scroll{overflow-x:auto;padding:10px 14px 18px;}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:920px;}
+  thead th{
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--ink-faint);padding:9px 8px;text-align:center;
+    border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  thead th.metric-h{text-align:left;padding-left:14px;}
+  thead th.notes-h{text-align:left;}
+  tbody td{padding:0;border-bottom:1px solid var(--line-soft);vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:none;}
+
+  .m-label{padding:11px 8px 11px 14px;min-width:188px;}
+  .m-label .nm{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:7px;}
+  .m-label .ds{font-size:11px;color:var(--ink-faint);margin-top:2px;}
+  .tag{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.04em;
+    padding:2px 6px;border-radius:5px;text-transform:uppercase;background:var(--supply-bg);color:var(--supply);border:1px solid rgba(91,155,213,.3);}
+
+  td.tgt{font-family:'Space Mono',monospace;font-size:13px;color:var(--ink-dim);text-align:center;
+    background:var(--panel-2);min-width:64px;border-left:1px solid var(--line-soft);}
+
+  td.cell{min-width:84px;text-align:center;position:relative;transition:background .25s;}
+  td.cell .ipt{
+    width:60px;background:transparent;border:1px solid var(--line);border-radius:7px;
+    color:var(--ink);font-family:'Space Mono',monospace;font-size:14px;font-weight:700;
+    text-align:center;padding:7px 4px;margin:7px auto;display:block;outline:none;transition:.15s;
+    -moz-appearance:textfield;
+  }
+  td.cell .ipt::-webkit-outer-spin-button,td.cell .ipt::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  td.cell .ipt:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(232,177,74,.18);}
+  td.cell .ro{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;padding:9px 4px 2px;}
+  td.cell .sub{font-size:9.5px;color:var(--ink-faint);font-family:'Space Mono',monospace;padding-bottom:7px;}
+  td.cell .ro.empty{color:var(--ink-faint);font-weight:400;}
+
+  /* status coloring (applied to td.cell) */
+  td.cell.st-red{background:var(--red-bg);box-shadow:inset 3px 0 0 var(--red);}
+  td.cell.st-amber{background:var(--amber-bg);box-shadow:inset 3px 0 0 var(--amber);}
+  td.cell.st-lime{background:var(--lime-bg);box-shadow:inset 3px 0 0 var(--lime);}
+  td.cell.st-green{background:var(--green-bg);box-shadow:inset 3px 0 0 var(--green);}
+  td.cell.supply.st-red,td.cell.supply.st-amber,td.cell.supply.st-lime,td.cell.supply.st-green{
+    background:var(--supply-bg);box-shadow:inset 3px 0 0 var(--supply);}
+
+  td.month{border-left:1px solid var(--line);}
+  td.month.cell .ro,td.month.cell .ipt{font-size:16px;}
+  thead th.month-h{color:var(--accent);border-left:1px solid var(--line);}
+
+  td.notes{min-width:200px;border-left:1px solid var(--line);}
+  td.notes textarea{
+    width:100%;min-height:52px;background:transparent;border:none;color:var(--ink-dim);
+    font-family:'Hanken Grotesk',sans-serif;font-size:12px;line-height:1.4;padding:9px 11px;
+    resize:vertical;outline:none;
+  }
+  td.notes textarea:focus{color:var(--ink);background:var(--panel-2);}
+  td.notes textarea::placeholder{color:var(--ink-faint);font-style:italic;}
+
+  /* legend */
+  .legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:16px;font-size:12px;color:var(--ink-dim);padding:0 4px;}
+  .legend .lg{display:inline-flex;align-items:center;gap:7px;}
+  .legend .sw{width:14px;height:14px;border-radius:4px;}
+  .sw.red{background:var(--red);}.sw.amber{background:var(--amber);}.sw.lime{background:var(--lime);}.sw.green{background:var(--green);}.sw.supply{background:var(--supply);}
+
+  .teaminfo{padding:14px 22px 0;color:var(--supply);font-size:12.5px;display:flex;gap:8px;align-items:center;}
+  .teaminfo b{color:var(--ink);}
+
+  .foot{color:var(--ink-faint);font-size:11.5px;margin-top:26px;text-align:center;line-height:1.6;}
+  .row-anim{animation:fade .4s ease both;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .printmeta{display:none;}
+  @media print{
+    @page{margin:14mm;}
+    body{background:#fff;color:#000;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .controls,.tabs,details.note,.legend,.foot,.title-block .sub,.teaminfo,.scorecard{display:none !important;}
+    .title-block h1,.title-block h1 span{color:#111;font-size:26px;}
+    .panel{box-shadow:none;border:1px solid #cfcfcf;border-radius:0;}
+    .panel-head{padding-bottom:0;}
+    .panel-head .who{color:#111;}
+    .panel-head .who small{color:#666;}
+    .printmeta{display:block;font-family:'Space Mono',monospace;font-size:11px;color:#666;padding:2px 22px 8px;}
+    .scroll{overflow:visible;padding:6px 14px;}
+    table{min-width:0;width:100%;}
+    thead th{color:#333 !important;border-color:#ccc !important;}
+    tbody td{border-color:#e2e2e2 !important;}
+    .m-label .nm{color:#111 !important;}
+    .m-label .ds,td.cell .sub{color:#666 !important;}
+    td.tgt{color:#333 !important;background:#f3f3f3 !important;}
+    td.cell .ro{color:#111 !important;}
+    td.cell .ro.empty{color:#999 !important;}
+    td.cell .ipt{border:none !important;color:#111 !important;box-shadow:none !important;}
+    td.notes textarea{color:#333 !important;}
+    td.cell.st-red{background:#ffdede !important;}
+    td.cell.st-amber{background:#fff0d2 !important;}
+    td.cell.st-lime{background:#eaf4d6 !important;}
+    td.cell.st-green{background:#d9f2e1 !important;}
+    td.cell.supply{background:#e2eefb !important;}
+    .tag{background:#e2eefb !important;color:#2c6fb3 !important;border-color:#bcd6f0 !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="title-block">
+      <h1>June <span>Coaching</span></h1>
+      <div class="sub">Ben &middot; <b>personal tracker</b> &middot; weekly benchmarks &rarr; 4-week roll-up</div>
+    </div>
+    <div class="controls">
+      <span class="save-pill" id="savePill"><span class="dot"></span><span id="saveTxt">ready</span></span>
+      <span class="last-saved" id="lastSaved" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-faint);white-space:nowrap;"></span>
+      <button class="btn" id="csvBtn">&#8595; Export CSV</button>
+      <button class="btn" id="printBtn">&#9113; Save / Print PDF</button>
+      <button class="btn danger" id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <details class="note">
+    <summary>How this works — read once</summary>
+    <div class="body">
+      This is <b>Ben's personal June tracker</b>. It holds only your numbers — no one else's data lives in this file.
+      <ul>
+        <li><b>You enter</b> raw counts each week: Calls, First-Touch %, MQLs received, SQLs, SQOs, Wins, and Ultimate-Mix wins.</li>
+        <li><b>The tool computes</b> your three funnel rates from those counts (read-only): MQL&rarr;SQL, SQL&rarr;SQO, SQO&rarr;Won.</li>
+        <li><b>Month</b> = sum of the 4 weeks; rates recomputed from monthly totals; First-Touch is the average of weeks entered.</li>
+        <li><b>Targets reconcile:</b> <code>25 MQL → 18 SQL (72%) → 15 SQO (83%) → 12 wins (80%)</code>.</li>
+        <li><b>MQLs Received</b> is tagged <span class="tag">supply</span> (lead flow, not in your control) and is excluded from your on-pace score.</li>
+        <li><b>"Ultimate Mix"</b> is a labeled win count with a &ge;50%-of-wins target.</li>
+        <li><b>Saving:</b> auto-saves in <b>this browser on this device</b> (it doesn't sync across devices or to anyone else). If the pill turns blue (<span style="color:var(--supply)">session only</span>), saving is off for this browser \u2014 export CSV.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="panel" id="panel"></div>
+
+  <div class="legend">
+    <span class="lg"><span class="sw red"></span> Off track (&lt;70%)</span>
+    <span class="lg"><span class="sw amber"></span> Behind (70–89%)</span>
+    <span class="lg"><span class="sw lime"></span> Near (90–99%)</span>
+    <span class="lg"><span class="sw green"></span> On track (&ge;100%)</span>
+    <span class="lg"><span class="sw supply"></span> Lead supply (not in your control)</span>
+  </div>
+
+  <div class="foot">
+    Your data only. This tool stores and computes the numbers you enter — it makes no external claims and invents no figures.
+  </div>
+</div>
+
+<script>
+const REP = 'Ben';
+const WEEKS = ['W1','W2','W3','W4'];
+const STORE_KEY = 'coaching_tracker_ben_v1';
+
+const METRICS = [
+  {key:'calls',     label:'Calls',                 desc:'dials placed',         type:'count', target:125, input:true,  controllable:true},
+  {key:'ftr',       label:'First-Touch Response',  desc:'% of MQLs within 24h', type:'pct',   target:100, input:true,  controllable:true},
+  {key:'r_mql_sql', label:'MQL \u2192 SQL Rate',   desc:'computed',             type:'rate',  target:72,  num:'sql', den:'mqls', controllable:true},
+  {key:'r_sql_sqo', label:'SQL \u2192 SQO Rate',   desc:'computed',             type:'rate',  target:83,  num:'sqo', den:'sql',  controllable:true},
+  {key:'r_sqo_won', label:'SQO \u2192 Close-Won Rate', desc:'computed',         type:'rate',  target:80,  num:'wins',den:'sqo',  controllable:true},
+  {key:'mqls',      label:'MQLs Received',         desc:'lead supply',          type:'count', target:25,  input:true,  controllable:false},
+  {key:'sql',       label:'SQLs Converted',        desc:'',                     type:'count', target:18,  input:true,  controllable:true},
+  {key:'sqo',       label:'SQOs Converted',        desc:'',                     type:'count', target:15,  input:true,  controllable:true},
+  {key:'wins',      label:'Wins (Closed-Won)',     desc:'',                     type:'count', target:12,  input:true,  controllable:true},
+  {key:'umix',      label:'Ultimate Mix Wins',     desc:'target \u226550% of wins', type:'umix', target:50, input:true, controllable:true},
+];
+
+let state = freshState();
+function freshState(){ const d={}; WEEKS.forEach(w=>d[w]={}); return {data:d, notes:{}}; }
+
+function getRaw(week,key){
+  const v = state.data[week] ? state.data[week][key] : undefined;
+  return (v===undefined||v===null||v==='') ? null : Number(v);
+}
+function countWeek(week,key){ return getRaw(week,key); }
+function countMonth(key){ let any=false,s=0; WEEKS.forEach(w=>{const v=getRaw(w,key); if(v!==null){any=true;s+=v;}}); return any?s:null; }
+function ftrWeek(week){ return getRaw(week,'ftr'); }
+function ftrMonth(){ let a=[]; WEEKS.forEach(w=>{const v=getRaw(w,'ftr'); if(v!==null)a.push(v);}); return a.length?a.reduce((x,y)=>x+y,0)/a.length:null; }
+
+function statusClass(pct){ if(pct===null||pct===undefined||isNaN(pct))return''; if(pct>=1)return'st-green'; if(pct>=0.9)return'st-lime'; if(pct>=0.7)return'st-amber'; return'st-red'; }
+function r0(x){return Math.round(x);}
+
+function compute(period,m){
+  const isMonth=period==='MONTH';
+  if(m.type==='count'){
+    const v=isMonth?countMonth(m.key):countWeek(period,m.key);
+    const tgt=m.target*(isMonth?4:1);
+    return {val:v,display:v===null?'\u2014':String(v),sub:'',pct:v===null?null:v/tgt};
+  }
+  if(m.type==='pct'){
+    const v=isMonth?ftrMonth():ftrWeek(period);
+    return {val:v,display:v===null?'\u2014':r0(v)+'%',sub:(isMonth&&v!==null)?'avg':'',pct:v===null?null:v/m.target};
+  }
+  if(m.type==='rate'){
+    const num=isMonth?countMonth(m.num):countWeek(period,m.num);
+    const den=isMonth?countMonth(m.den):countWeek(period,m.den);
+    if(den===null||den===0)return{val:null,display:'\u2014',sub:'',pct:null};
+    const v=(num===null?0:num)/den*100;
+    return {val:v,display:r0(v)+'%',sub:(num===null?0:num)+'/'+den,pct:v/m.target};
+  }
+  if(m.type==='umix'){
+    const u=isMonth?countMonth('umix'):countWeek(period,'umix');
+    const w=isMonth?countMonth('wins'):countWeek(period,'wins');
+    const pw=(w&&w>0&&u!==null)?u/w*100:null;
+    const pct=(w&&w>0&&u!==null)?u/(0.5*w):null;
+    return {val:u,display:u===null?'\u2014':String(u),sub:pw===null?'':r0(pw)+'% of wins',pct};
+  }
+}
+function targetLabel(m){ if(m.type==='count')return String(m.target); if(m.type==='umix')return'\u226550%'; return m.target+'%'; }
+function score(){ let t=0,h=0; METRICS.filter(m=>m.controllable).forEach(m=>{const c=compute('MONTH',m); if(c.pct!==null){t++; if(c.pct>=0.9)h++;}}); return {h,t}; }
+
+function cellHTML(period,m){
+  const c=compute(period,m);
+  const cls=statusClass(c.pct)+(m.controllable===false?' supply':'')+(period==='MONTH'?' month':'');
+  if(m.input&&period!=='MONTH'){
+    const raw=getRaw(period,m.key);
+    const sub=(m.type==='umix')?`<div class="sub" id="sub-${period}-${m.key}">${c.sub}</div>`:'';
+    return `<td class="cell ${cls}" id="cell-${period}-${m.key}"><input class="ipt" type="number" min="0" step="1" data-week="${period}" data-key="${m.key}" value="${raw===null?'':raw}" placeholder="\u2013">${sub}</td>`;
+  }
+  const sub=c.sub?`<div class="sub">${c.sub}</div>`:'';
+  const empty=c.display==='\u2014'?' empty':'';
+  return `<td class="cell ${cls}" id="cell-${period}-${m.key}"><div class="ro${empty}">${c.display}</div>${sub}</td>`;
+}
+function escapeHTML(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function render(){
+  const sc=score();
+  const pct=sc.t?Math.round(sc.h/sc.t*100):0;
+  let head=`<div class="panel-head"><div class="who">${REP}<small>June</small></div>
+    <div class="scorecard">on pace <span class="score">${sc.h}/${sc.t}</span><span class="bar"><i style="width:${pct}%"></i></span></div></div>
+    <div class="printmeta" id="printMeta"></div>`;
+  let thead=`<thead><tr><th class="metric-h">Metric</th><th>Target</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th class="month-h">Month</th><th class="notes-h">Notes</th></tr></thead>`;
+  let body='<tbody>';
+  METRICS.forEach((m,i)=>{
+    const mo=(m.type==='count')?`<br><span style="font-size:9px;opacity:.6">mo ${m.target*4}</span>`:'';
+    const note=state.notes[m.key]||'';
+    body+=`<tr class="row-anim" style="animation-delay:${i*22}ms">
+      <td class="m-label"><div class="nm">${m.label}${m.controllable===false?' <span class="tag">supply</span>':''}</div>${m.desc?`<div class="ds">${m.desc}</div>`:''}</td>
+      <td class="tgt">${targetLabel(m)}${mo}</td>
+      ${WEEKS.map(w=>cellHTML(w,m)).join('')}
+      ${cellHTML('MONTH',m)}
+      <td class="notes"><textarea data-note-key="${m.key}" placeholder="note\u2026">${escapeHTML(note)}</textarea></td>
+    </tr>`;
+  });
+  body+='</tbody>';
+  const panel=document.getElementById('panel');
+  panel.innerHTML=head+`<div class="scroll"><table>${thead}${body}</table></div>`;
+  panel.style.borderRadius='11px'; panel.style.marginTop='20px';
+  document.getElementById('printMeta').textContent=`${REP} \u2014 June Coaching Tracker \u2014 printed ${new Date().toLocaleDateString()}`;
+  bindInputs();
+}
+
+function refresh(){
+  METRICS.forEach(m=>{[...WEEKS,'MONTH'].forEach(p=>{
+    const td=document.getElementById(`cell-${p}-${m.key}`); if(!td)return;
+    const c=compute(p,m);
+    td.className='cell '+statusClass(c.pct)+(m.controllable===false?' supply':'')+(p==='MONTH'?' month':'');
+    const ro=td.querySelector('.ro'); if(ro){ro.textContent=c.display;ro.className='ro'+(c.display==='\u2014'?' empty':''); const s=td.querySelector('.sub'); if(s)s.textContent=c.sub||'';}
+    const sid=document.getElementById(`sub-${p}-${m.key}`); if(sid)sid.textContent=c.sub||'';
+  });});
+  const sc=score();
+  const se=document.querySelector('.scorecard .score'); if(se)se.textContent=`${sc.h}/${sc.t}`;
+  const be=document.querySelector('.scorecard .bar i'); if(be)be.style.width=(sc.t?Math.round(sc.h/sc.t*100):0)+'%';
+}
+
+function bindInputs(){
+  document.querySelectorAll('input.ipt').forEach(inp=>{
+    inp.addEventListener('input',e=>{
+      const week=e.target.dataset.week, key=e.target.dataset.key; let v=e.target.value;
+      if(v===''){delete state.data[week][key];}
+      else{let n=Number(v); if(n<0){n=0;e.target.value=0;} state.data[week][key]=n;}
+      refresh(); queueSave();
+    });
+  });
+  document.querySelectorAll('textarea[data-note-key]').forEach(ta=>{
+    ta.addEventListener('input',e=>{state.notes[e.target.dataset.noteKey]=e.target.value; queueSave();});
+  });
+}
+
+let persistOK=true,saveTimer=null;
+function storageAvailable(){ try{ const k='__probe_'+Math.random(); localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }catch(e){ return false; } }
+const HAS_STORE = storageAvailable();
+function fmtTime(iso){ try{ return new Date(iso).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){ return iso; } }
+function showLastSaved(iso, sessionOnly){
+  const el=document.getElementById('lastSaved'); if(!el)return;
+  if(sessionOnly){ el.textContent='\u26a0 not saved \u2014 session only'; el.style.color='var(--supply)'; return; }
+  el.style.color='var(--ink-faint)';
+  el.textContent = iso ? 'last saved '+fmtTime(iso) : '';
+}
+function loadState(){ if(!HAS_STORE){persistOK=false;return null;} try{const v=localStorage.getItem(STORE_KEY); if(v)return JSON.parse(v);}catch(e){} return null; }
+function setSave(c,t){const p=document.getElementById('savePill');p.className='save-pill '+c;document.getElementById('saveTxt').textContent=t;}
+function queueSave(){
+  if(!HAS_STORE){persistOK=false;setSave('local','session only');showLastSaved(null,true);return;}
+  setSave('saving','saving\u2026'); clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    const ts=new Date(); state.savedAt=ts.toISOString();
+    try{
+      localStorage.setItem(STORE_KEY,JSON.stringify(state));
+      persistOK=true; setSave('saved','saved'); showLastSaved(ts.toISOString(), false);
+    }catch(e){ persistOK=false; setSave('local','session only'); showLastSaved(null,true); }
+  },450);
+}
+
+function exportCSV(){
+  const rows=[['Metric','Target','Week 1','Week 2','Week 3','Week 4','Month','Note']];
+  METRICS.forEach(m=>{ const cells=[...WEEKS,'MONTH'].map(p=>compute(p,m).display.replace('\u2014','')); rows.push([m.label,targetLabel(m),...cells,state.notes[m.key]||'']); });
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const b=new Blob([csv],{type:'text/csv'}); const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download='ben_june_coaching_tracker.csv'; a.click(); URL.revokeObjectURL(u);
+}
+
+document.getElementById('csvBtn').onclick=exportCSV;
+document.getElementById('printBtn').onclick=()=>window.print();
+document.getElementById('resetBtn').onclick=()=>{ if(!confirm('Clear all of '+REP+"'s entered data and notes? This cannot be undone."))return; state=freshState(); if(HAS_STORE){try{localStorage.removeItem(STORE_KEY);}catch(e){}} render(); setSave('saved','cleared'); showLastSaved(null,false); };
+
+(function init(){
+  const loaded=loadState();
+  if(loaded&&loaded.data){
+    WEEKS.forEach(w=>{if(!loaded.data[w])loaded.data[w]={};}); if(!loaded.notes)loaded.notes={};
+    state=loaded; setSave('saved','saved'); showLastSaved(state.savedAt||null,false);
+  } else {
+    setSave(persistOK?'saved':'local',persistOK?'ready':'session only');
+    if(!persistOK) showLastSaved(null,true);
+  }
+  render();
+})();
+</script>
+</body>
+</html>

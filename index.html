@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>June Coaching — Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1014; --panel:#171a20; --panel-2:#1d2129; --line:#2a2f39;
+    --ink:#eef1f5; --ink-dim:#9aa3b0; --ink-faint:#69707c;
+    --accent:#e8b14a; --accent-2:#f0c674; --supply:#5b9bd5;
+    --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;min-height:100vh;color:var(--ink);
+    font-family:'Hanken Grotesk',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(232,177,74,.12), transparent 60%),
+      radial-gradient(900px 540px at -8% 12%, rgba(91,155,213,.08), transparent 55%),
+      var(--bg);
+    display:flex;align-items:center;justify-content:center;padding:48px 24px;
+  }
+  .wrap{width:100%;max-width:980px;}
+  .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  h1{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(38px,7vw,64px);line-height:.92;letter-spacing:-.02em;margin:0;text-transform:uppercase;}
+  h1 span{color:var(--accent);}
+  .lede{color:var(--ink-dim);font-size:15px;margin:16px 0 0;max-width:560px;line-height:1.55;}
+  .lede b{color:var(--ink);font-weight:600;}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px 0 26px;}
+  @media(max-width:720px){.cards{grid-template-columns:1fr;}}
+  .card{
+    display:flex;flex-direction:column;gap:0;text-decoration:none;color:inherit;
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px 22px;
+    position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .card::after{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:.18s;}
+  .card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:var(--shadow);}
+  .card:hover::after{opacity:1;}
+  .mono{
+    width:58px;height:58px;border-radius:14px;display:grid;place-items:center;
+    font-family:'Archivo',sans-serif;font-weight:900;font-size:26px;color:var(--accent-2);
+    background:rgba(232,177,74,.1);border:1px solid rgba(232,177,74,.28);margin-bottom:20px;
+  }
+  .card .nm{font-family:'Archivo',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.01em;}
+  .card .role{color:var(--ink-faint);font-size:12.5px;margin-top:4px;}
+  .card .go{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.02em;}
+  .card .go .arr{transition:transform .18s ease;}
+  .card:hover .go .arr{transform:translateX(5px);}
+  .card .lock{position:absolute;top:22px;right:22px;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--supply);background:rgba(91,155,213,.12);border:1px solid rgba(91,155,213,.3);padding:3px 8px;border-radius:6px;}
+
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 20px;color:var(--ink-dim);font-size:13px;line-height:1.6;display:flex;gap:13px;align-items:flex-start;}
+  .note .ic{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(232,177,74,.15);color:var(--accent);display:grid;place-items:center;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;margin-top:1px;}
+  .note b{color:var(--ink);font-weight:600;}
+  .note code{font-family:'Space Mono',monospace;background:var(--panel-2);padding:1px 6px;border-radius:5px;color:var(--accent-2);font-size:12px;}
+  .foot{color:var(--ink-faint);font-size:11.5px;margin-top:18px;text-align:center;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">Sales Coaching</div>
+    <h1>June Team <span>Trackers</span></h1>
+    <p class="lede">Pick a rep to open their tracker. Each one is a <b>separate, private file</b> — it shows only that rep's numbers and notes. This page holds no data of its own; it's just the way in.</p>
+
+    <div class="cards">
+      <a class="card" href="jared_coaching_tracker.html">
+        <span class="lock">private</span>
+        <div class="mono">J</div>
+        <div class="nm">Jared</div>
+        <div class="role">Individual June tracker</div>
+        <div class="go">Open tracker <span class="arr">&rarr;</span></div>
+      </a>
+      <a class="card" href="ben_coaching_tracker.html">
+        <span class="lock">private</span>
+        <div class="mono">B</div>
+        <div class="nm">Ben</div>
+        <div class="role">Individual June tracker</div>
+        <div class="go">Open tracker <span class="arr">&rarr;</span></div>
+      </a>
+      <a class="card" href="james_coaching_tracker.html">
+        <span class="lock">private</span>
+        <div class="mono">Ja</div>
+        <div class="nm">James</div>
+        <div class="role">Individual June tracker</div>
+        <div class="go">Open tracker <span class="arr">&rarr;</span></div>
+      </a>
+    </div>
+
+    <div class="note">
+      <span class="ic">i</span>
+      <div>
+        <b>Keep all four files in the same folder</b> for these buttons to work — they link by filename
+        (<code>jared_coaching_tracker.html</code>, etc.). Each rep's data is saved inside their own file, so the trackers
+        never share numbers. Use your browser's Back button to return here.
+      </div>
+    </div>
+    <div class="foot">This page shows no rep data by design. To return after opening a tracker, use Back.</div>
+  </div>
+</body>
+</html>
